@@ -1,0 +1,509 @@
+{
+  "id": "hsk3_de1",
+  "title": "HSK 3 - Đề thi thử số 1 (Bìa xanh lá)",
+  "level": 3,
+  "listening": [
+    {
+      "id": 1,
+      "audio": "audio/hsk3/de1/cau_1.mp3"
+    },
+    {
+      "id": 2,
+      "audio": "audio/hsk3/de1/cau_2.mp3"
+    },
+    {
+      "id": 3,
+      "audio": "audio/hsk3/de1/cau_3.mp3"
+    },
+    {
+      "id": 4,
+      "audio": "audio/hsk3/de1/cau_4.mp3"
+    },
+    {
+      "id": 5,
+      "audio": "audio/hsk3/de1/cau_5.mp3"
+    },
+    {
+      "id": 6,
+      "audio": "audio/hsk3/de1/cau_6.mp3"
+    },
+    {
+      "id": 7,
+      "audio": "audio/hsk3/de1/cau_7.mp3"
+    },
+    {
+      "id": 8,
+      "audio": "audio/hsk3/de1/cau_8.mp3"
+    },
+    {
+      "id": 9,
+      "audio": "audio/hsk3/de1/cau_9.mp3"
+    },
+    {
+      "id": 10,
+      "audio": "audio/hsk3/de1/cau_10.mp3"
+    },
+    {
+      "id": 11,
+      "audio": "audio/hsk3/de1/cau_11.mp3"
+    },
+    {
+      "id": 12,
+      "audio": "audio/hsk3/de1/cau_12.mp3"
+    },
+    {
+      "id": 13,
+      "audio": "audio/hsk3/de1/cau_13.mp3"
+    },
+    {
+      "id": 14,
+      "audio": "audio/hsk3/de1/cau_14.mp3"
+    },
+    {
+      "id": 15,
+      "audio": "audio/hsk3/de1/cau_15.mp3"
+    },
+    {
+      "id": 16,
+      "audio": "audio/hsk3/de1/cau_16.mp3"
+    },
+    {
+      "id": 17,
+      "audio": "audio/hsk3/de1/cau_17.mp3"
+    },
+    {
+      "id": 18,
+      "audio": "audio/hsk3/de1/cau_18.mp3"
+    },
+    {
+      "id": 19,
+      "audio": "audio/hsk3/de1/cau_19.mp3"
+    },
+    {
+      "id": 20,
+      "audio": "audio/hsk3/de1/cau_20.mp3"
+    },
+    {
+      "id": 21,
+      "audio": "audio/hsk3/de1/cau_21.mp3"
+    },
+    {
+      "id": 22,
+      "audio": "audio/hsk3/de1/cau_22.mp3"
+    },
+    {
+      "id": 23,
+      "audio": "audio/hsk3/de1/cau_23.mp3"
+    },
+    {
+      "id": 24,
+      "audio": "audio/hsk3/de1/cau_24.mp3"
+    },
+    {
+      "id": 25,
+      "audio": "audio/hsk3/de1/cau_25.mp3"
+    },
+    {
+      "id": 26,
+      "audio": "audio/hsk3/de1/cau_26.mp3"
+    },
+    {
+      "id": 27,
+      "audio": "audio/hsk3/de1/cau_27.mp3"
+    },
+    {
+      "id": 28,
+      "audio": "audio/hsk3/de1/cau_28.mp3"
+    },
+    {
+      "id": 29,
+      "audio": "audio/hsk3/de1/cau_29.mp3"
+    },
+    {
+      "id": 30,
+      "audio": "audio/hsk3/de1/cau_30.mp3"
+    },
+    {
+      "id": 31,
+      "audio": "audio/hsk3/de1/cau_31.mp3"
+    },
+    {
+      "id": 32,
+      "audio": "audio/hsk3/de1/cau_32.mp3"
+    },
+    {
+      "id": 33,
+      "audio": "audio/hsk3/de1/cau_33.mp3"
+    },
+    {
+      "id": 34,
+      "audio": "audio/hsk3/de1/cau_34.mp3"
+    },
+    {
+      "id": 35,
+      "audio": "audio/hsk3/de1/cau_35.mp3"
+    },
+    {
+      "id": 36,
+      "audio": "audio/hsk3/de1/cau_36.mp3"
+    },
+    {
+      "id": 37,
+      "audio": "audio/hsk3/de1/cau_37.mp3"
+    },
+    {
+      "id": 38,
+      "audio": "audio/hsk3/de1/cau_38.mp3"
+    },
+    {
+      "id": 39,
+      "audio": "audio/hsk3/de1/cau_39.mp3"
+    },
+    {
+      "id": 40,
+      "audio": "audio/hsk3/de1/cau_40.mp3"
+    }
+  ],
+  "reading_part1": {
+    "options_41_45": {
+      "A": "我常去图书馆借小说。",
+      "B": "他在做什么呢？",
+      "C": "玛丽，你要去哪儿？",
+      "D": "我想买一套纪念邮票。",
+      "E": "妈妈的生日是1月30号，正好是星期六。",
+      "F": "当然。我们先坐公共汽车，然后换地铁。"
+    },
+    "questions_41_45": [
+      {
+        "id": 41,
+        "text": "我出来的时候，他正在写作业呢。",
+        "answer": "B"
+      },
+      {
+        "id": 42,
+        "text": "你看看，这几套怎么样？是新出的。",
+        "answer": "D"
+      },
+      {
+        "id": 43,
+        "text": "我也常去，我去那儿查资料。",
+        "answer": "A"
+      },
+      {
+        "id": 44,
+        "text": "我们给她订个生日蛋糕吧。",
+        "answer": "E"
+      },
+      {
+        "id": 45,
+        "text": "我去邮局寄信，顺便去书店买一本词典。",
+        "answer": "C"
+      }
+    ],
+    "options_46_50": {
+      "A": "老师，我对中国书法很感兴趣。",
+      "B": "其中有一家在图书馆里面，那里的书很便宜。",
+      "C": "太好了！我们班同学都去吗？",
+      "D": "不会，但是我很想学。您能给我介绍一位老师吗？",
+      "E": "谢谢老师，我很想去，就怕演不好。"
+    },
+    "questions_46_50": [
+      {
+        "id": 46,
+        "text": "麦克，明天我们去爬山，好吗？",
+        "answer": "C"
+      },
+      {
+        "id": 47,
+        "text": "山本，你能谈谈自己的爱好吗？",
+        "answer": "A"
+      },
+      {
+        "id": 48,
+        "text": "学校里面有两家书店。",
+        "answer": "B"
+      },
+      {
+        "id": 49,
+        "text": "你会弹钢琴吗？",
+        "answer": "D"
+      },
+      {
+        "id": 50,
+        "text": "罗兰，学校的新年晚会想请你表演一个汉语节目，你愿意去吗？",
+        "answer": "E"
+      }
+    ]
+  },
+  "reading_part2": {
+    "options_51_55": {
+      "A": "参加",
+      "B": "了解",
+      "C": "聊天儿",
+      "D": "条",
+      "E": "有点儿",
+      "F": "声音"
+    },
+    "questions_51_55": [
+      {
+        "id": 51,
+        "text": "他常常上网跟朋友（ ）。",
+        "answer": "C"
+      },
+      {
+        "id": 52,
+        "text": "我今天（ ）累，不去打篮球了，想在宿舍休息。",
+        "answer": "E"
+      },
+      {
+        "id": 53,
+        "text": "虽然京剧不容易懂，但是我们应该（ ）京剧。",
+        "answer": "B"
+      },
+      {
+        "id": 54,
+        "text": "我试试这（ ）裤子可以吗？",
+        "answer": "D"
+      },
+      {
+        "id": 55,
+        "text": "留学生的圣诞节晚会，我一定会（ ）。",
+        "answer": "A"
+      }
+    ],
+    "options_56_60": {
+      "A": "看看",
+      "B": "锻炼",
+      "C": "刻",
+      "D": "爱好",
+      "E": "意思",
+      "F": "努力"
+    },
+    "questions_56_60": [
+      {
+        "id": 56,
+        "text": "A: 请问现在几点？ B: 请等一下，我（ ）手表。",
+        "answer": "A"
+      },
+      {
+        "id": 57,
+        "text": "A: 你能告诉我这个词是什么（ ）吗？ B: 这个词表示“喜欢”。",
+        "answer": "E"
+      },
+      {
+        "id": 58,
+        "text": "A: 她的考试成绩真好。 B: 她学习非常（ ），每天都学习到很晚。",
+        "answer": "F"
+      },
+      {
+        "id": 59,
+        "text": "A: 他好像从来都不生病。 B: 他身体很好，每天都坚持（ ）。",
+        "answer": "B"
+      },
+      {
+        "id": 60,
+        "text": "A: 明天我们几点出发？ B: 明天早上我们九点一（ ）从学校出发。",
+        "answer": "C"
+      }
+    ]
+  },
+  "reading_part3": [
+    {
+      "id": 61,
+      "passage": "李经理周末在家休息，我星期六或者星期天去他那儿。",
+      "question": "他可能星期几去李经理那儿？",
+      "options": {
+        "A": "星期二",
+        "B": "星期五",
+        "C": "星期天"
+      },
+      "answer": "C"
+    },
+    {
+      "id": 62,
+      "passage": "麦克，咱们先去打篮球，一会儿再做练习吧。",
+      "question": "他让麦克现在做什么？",
+      "options": {
+        "A": "去踢球",
+        "B": "做练习",
+        "C": "去打篮球"
+      },
+      "answer": "C"
+    },
+    {
+      "id": 63,
+      "passage": "小李，下课后先不要回家，我们一起去吃饭，然后我请你看电影。",
+      "question": "小李下课后先做什么？",
+      "options": {
+        "A": "回家",
+        "B": "吃饭",
+        "C": "看电影"
+      },
+      "answer": "B"
+    },
+    {
+      "id": 64,
+      "passage": "他们6点就走了，你们来晚了。",
+      "question": "现在大概几点？",
+      "options": {
+        "A": "5点",
+        "B": "6点",
+        "C": "6点多"
+      },
+      "answer": "C"
+    },
+    {
+      "id": 65,
+      "passage": "我们8点10分在火车站见，不是在汽车站，别迟到。",
+      "question": "他们在哪儿见面？",
+      "options": {
+        "A": "汽车站",
+        "B": "火车站",
+        "C": "机场"
+      },
+      "answer": "B"
+    },
+    {
+      "id": 66,
+      "passage": "哎，小王，快当妈妈了，高兴吧？",
+      "question": "小王怎么了？",
+      "options": {
+        "A": "当妈妈了",
+        "B": "快生孩子了",
+        "C": "很高兴"
+      },
+      "answer": "B"
+    },
+    {
+      "id": 67,
+      "passage": "那本《中国文化》我看完以后借给小丽了，小丽看完了就还给小张了。",
+      "question": "那本《中国文化》是谁的？",
+      "options": {
+        "A": "“我”的",
+        "B": "小丽的",
+        "C": "小张的"
+      },
+      "answer": "C"
+    },
+    {
+      "id": 68,
+      "passage": "你买的照相机的价钱跟我买的价钱不一样，贵300多块钱。",
+      "question": "这句话的意思是：",
+      "options": {
+        "A": "“我”买的照相机比你的贵",
+        "B": "“我”买的照相机300多块钱",
+        "C": "“我”买的照相机比你的便宜"
+      },
+      "answer": "C"
+    },
+    {
+      "id": 69,
+      "passage": "我想送给爸爸一件衬衫，可是妈妈已经买了。哥哥说他也准备好礼物了。妈妈让我送爸爸一支钢笔，我准备星期天去买。",
+      "question": "他准备送给爸爸什么礼物？",
+      "options": {
+        "A": "衬衫",
+        "B": "钢笔",
+        "C": "领带"
+      },
+      "answer": "B"
+    },
+    {
+      "id": 70,
+      "passage": "展览馆离这儿不远，在邮局的南面，书店的东面。坐公共汽车去大概10分钟就到了，骑自行车大概要15分钟。",
+      "question": "去展览馆大概多长时间？",
+      "options": {
+        "A": "坐公共汽车去15分钟",
+        "B": "骑车去10分钟",
+        "C": "骑车去15分钟"
+      },
+      "answer": "C"
+    }
+  ],
+  "writing_part1": [
+    {
+      "id": 71,
+      "words": [
+        "玛丽",
+        "饺子",
+        "会",
+        "包",
+        "不"
+      ],
+      "answer": "玛丽不会包饺子。"
+    },
+    {
+      "id": 72,
+      "words": [
+        "他",
+        "不舒服",
+        "身体",
+        "有点儿"
+      ],
+      "answer": "他身体有点儿不舒服。"
+    },
+    {
+      "id": 73,
+      "words": [
+        "的",
+        "号码",
+        "你",
+        "是",
+        "房间",
+        "多少"
+      ],
+      "answer": "你的房间号码是多少？"
+    },
+    {
+      "id": 74,
+      "words": [
+        "突然",
+        "下",
+        "天",
+        "起",
+        "雨",
+        "了",
+        "来"
+      ],
+      "answer": "天突然下起雨来了。"
+    },
+    {
+      "id": 75,
+      "words": [
+        "举行",
+        "比赛",
+        "在",
+        "这次",
+        "夏天",
+        "2012年"
+      ],
+      "answer": "这次比赛在2012年夏天举行。"
+    }
+  ],
+  "writing_part2": [
+    {
+      "id": 76,
+      "sentence": "老师，请您再说一（ biàn ）。",
+      "answer": "遍"
+    },
+    {
+      "id": 77,
+      "sentence": "学校里边有（ yín ）行。",
+      "answer": "银"
+    },
+    {
+      "id": 78,
+      "sentence": "我们明天早上7点（ bàn ）出发。",
+      "answer": "半"
+    },
+    {
+      "id": 79,
+      "sentence": "妈妈给我写了一（ fēng ）信。",
+      "answer": "封"
+    },
+    {
+      "id": 80,
+      "sentence": "汉语（ zuò ）业交给王老师了。",
+      "answer": "作"
+    }
+  ]
+}
