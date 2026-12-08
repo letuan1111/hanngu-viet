@@ -1,6 +1,6 @@
 import { store, srsAdd } from '../core/store.js';
 import { keepState, takeState } from '../core/nav.js';
-import { IN30, allWords, lookup, entry, search, examplesFor, collocations, confusables, lessonsWithWord, TOPICS, POS, levelLabel, isHan, charPinyin, GRAMMAR, pick } from '../core/dict.js';
+import { IN30, hskWords, allWords, lookup, entry, search, examplesFor, collocations, confusables, lessonsWithWord, TOPICS, POS, levelLabel, isHan, charPinyin, GRAMMAR, pick } from '../core/dict.js';
 import { esc, say, sentence, exampleHtml, icon, toast, writer, charInfo, short, $, $$, gridSvg, modal } from '../core/ui.js';
 import { MNEMONICS, RADICALS } from '../data/radicals.js';
 import { Q, runQuiz } from '../core/quiz.js';
@@ -19,7 +19,7 @@ export function dictionary(root) {
   root.innerHTML = `<div class="page-head"><h1>Từ vựng</h1><span class="row gap"><a class="btn sm ghost" href="#/measure">📏 Danh sách lượng từ</a><a class="btn sm ghost" href="#/topics">Học theo nhóm chủ đề</a></span></div>
   <div class="search-box"><input id="q" class="inp big" placeholder="Tìm bằng chữ Hán, pinyin (không cần dấu) hoặc tiếng Việt…" autocomplete="off" aria-label="Tìm từ"></div>
   <div class="filters">
-    <div class="chips" id="lv">${[['all', 'Tất cả'], ['1', 'HSK 1'], ['30', 'HSK 1 · 3.0 (500 từ)'], ['2', 'HSK 2'], ['3', 'HSK 3'], ['extra', 'Mở rộng'], ['community', 'Của bạn'], ['saved', '★ Đã lưu'], ['hard', '⚑ Từ khó']].map(([k, n], i) => `<button class="chip ${i ? '' : 'on'}" data-k="${k}">${n}</button>`).join('')}</div>
+    <div class="chips" id="lv">${[['all', 'Tất cả'], ['1', 'HSK 1'], ['30', 'HSK 1 · 3.0 (500 từ)'], ['2', 'HSK 2'], ['3', 'HSK 3'], ['4', 'HSK 4'], ['extra', 'Mở rộng'], ['community', 'Của bạn'], ['saved', '★ Đã lưu'], ['hard', '⚑ Từ khó']].map(([k, n], i) => `<button class="chip ${i ? '' : 'on'}" data-k="${k}">${n}</button>`).join('')}</div>
     <select id="tp" class="inp sm"><option value="">Mọi chủ đề</option>${Object.entries(TOPICS).map(([k, [n]]) => `<option value="${k}">${n}</option>`).join('')}</select>
   </div>
   <div id="cnt" class="muted small"></div><div id="list" class="wlist"></div><div class="center"><button class="btn ghost" id="more" hidden>Xem thêm</button></div>`;
@@ -29,7 +29,8 @@ export function dictionary(root) {
   keepState(() => ({ lv, limit, q: $('#q', root).value, tp: $('#tp', root).value }));
   const draw = () => {
     const q = $('#q', root).value; const tp = $('#tp', root).value;
-    let ws = q ? search(q) : allWords().sort((a, b) => (a.level || 9) - (b.level || 9));
+    const pool = lv === '4' ? hskWords(4) : allWords();
+    let ws = q ? search(q, pool) : pool.sort((a, b) => (a.level || 9) - (b.level || 9));
     ws = ws.filter(w => lv === 'all' ? true : lv === '30' ? IN30.has(w.h) : lv === 'saved' ? s.saved[w.h] : lv === 'hard' ? s.hard[w.h] : lv === 'extra' ? w.source === 'extra' && !IN30.has(w.h) : lv === 'community' ? (w.source === 'community' || w.source === 'mine') : w.level === +lv && w.source === 'hsk');
     if (tp) ws = ws.filter(w => w.topics.includes(tp));
     $('#cnt', root).textContent = `${ws.length} từ`;
@@ -176,7 +177,7 @@ export function topics(root, key) {
   root.innerHTML = `<nav class="crumb"><a href="#/topics">Nhóm từ</a> › ${esc(n)}</nav>
   <div class="page-head"><h1>${i} ${esc(n)}</h1><div class="row gap"><button class="btn sm" id="tq">Kiểm tra nhanh</button><button class="btn sm ghost" id="ta">${icon('plus')} Thêm tất cả vào ôn tập</button></div></div>
   <div id="tqz"></div>
-  ${[1, 2, 3, 9].map(lv => { const g = ws.filter(w => (w.source === 'community' ? 9 : w.level) === lv); return g.length ? `<h3 class="sub">${lv === 9 ? 'Từ bạn đóng góp' : 'HSK ' + lv}</h3><div class="wgrid-list">${g.map(w => `<div class="wtile" data-w="${esc(w.h)}"><div class="wt-h" lang="zh-CN">${esc(w.h)}</div><div class="wt-p">${esc(w.p)}</div><div class="wt-vi">${esc(short(w.vi))}</div><div class="wt-act no-pop">${say(w.h)}<a class="wbtn" href="#/word/${encodeURIComponent(w.h)}" title="Chi tiết">›</a></div></div>`).join('')}</div>` : ''; }).join('')}`;
+  ${[1, 2, 3, 4, 9].map(lv => { const g = ws.filter(w => (w.source === 'community' ? 9 : w.level) === lv); return g.length ? `<h3 class="sub">${lv === 9 ? 'Từ bạn đóng góp' : 'HSK ' + lv}</h3><div class="wgrid-list">${g.map(w => `<div class="wtile" data-w="${esc(w.h)}"><div class="wt-h" lang="zh-CN">${esc(w.h)}</div><div class="wt-p">${esc(w.p)}</div><div class="wt-vi">${esc(short(w.vi))}</div><div class="wt-act no-pop">${say(w.h)}<a class="wbtn" href="#/word/${encodeURIComponent(w.h)}" title="Chi tiết">›</a></div></div>`).join('')}</div>` : ''; }).join('')}`;
   $('#ta', root).onclick = () => { ws.forEach(w => srsAdd(w.h)); toast(`Đã thêm ${ws.length} từ`); };
   $('#tq', root).onclick = () => { const pool = ws.length >= 4 ? ws : all; runQuiz($('#tqz', root), pick(ws, 10).map((w, k) => (k % 3 === 0 ? Q.listen : k % 3 === 1 ? Q.meaning : Q.hanzi)(w, pool)), { title: n }); $('#tqz', root).scrollIntoView({ behavior: 'smooth' }); };
   return n;

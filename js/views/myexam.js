@@ -16,14 +16,19 @@ export const HSK = {
     { k: 'L', name: 'Nghe 听力', min: 25, parts: [[1, 10, 'tf', 'Nghe – nhìn tranh, phán đoán đúng sai'], [11, 15, 'af', 'Nghe – ghép hội thoại với tranh A–F'], [16, 20, 'ae', 'Nghe – ghép hội thoại với tranh A–E'], [21, 30, 'abc', 'Nghe – hội thoại ngắn, chọn A/B/C'], [31, 35, 'abc', 'Nghe – hội thoại dài, chọn A/B/C']] },
     { k: 'R', name: 'Đọc 阅读', min: 22, parts: [[36, 40, 'af', 'Đọc – ghép câu với tranh A–F'], [41, 45, 'af', 'Đọc – chọn từ điền vào chỗ trống A–F'], [46, 50, 'tf', 'Đọc – phán đoán câu ★ đúng hay sai'], [51, 55, 'af', 'Đọc – ghép câu A–F'], [56, 60, 'ae', 'Đọc – ghép câu A–E']] },
   ] },
+  4: { min: 100, pass: 180, secs: [
+    { k: 'L', name: 'Nghe 听力', min: 30, parts: [[1, 10, 'tf', 'Nghe và phán đoán đúng sai'], [11, 25, 'abcd', 'Nghe hội thoại ngắn'], [26, 45, 'abcd', 'Nghe hội thoại dài hoặc đoạn văn']] },
+    { k: 'R', name: 'Đọc 阅读', min: 40, parts: [[46, 55, 'af', 'Chọn từ điền vào chỗ trống'], [56, 65, 'order', 'Sắp xếp ba vế A, B, C'], [66, 85, 'abcd', 'Đọc hiểu và chọn đáp án']] },
+    { k: 'W', name: 'Viết 书写', min: 25, parts: [[86, 95, 'text', 'Sắp xếp từ thành câu'], [96, 100, 'text', 'Nhìn tranh và đặt câu với từ cho sẵn']] },
+  ] },
   3: { min: 90, pass: 180, secs: [
     { k: 'L', name: 'Nghe 听力', min: 35, parts: [[1, 5, 'af', 'Nghe – ghép hội thoại với tranh A–F'], [6, 10, 'ae', 'Nghe – ghép hội thoại với tranh A–E'], [11, 20, 'tf', 'Nghe – phán đoán câu ★ đúng hay sai'], [21, 30, 'abc', 'Nghe – hội thoại ngắn, chọn A/B/C'], [31, 40, 'abc', 'Nghe – hội thoại dài, chọn A/B/C']] },
     { k: 'R', name: 'Đọc 阅读', min: 30, parts: [[41, 45, 'af', 'Đọc – ghép câu A–F'], [46, 50, 'ae', 'Đọc – ghép câu A–E'], [51, 55, 'af', 'Đọc – chọn từ điền vào chỗ trống A–F'], [56, 60, 'ae', 'Đọc – chọn từ điền vào chỗ trống A–E'], [61, 70, 'abc', 'Đọc hiểu – chọn A/B/C']] },
     { k: 'W', name: 'Viết 书写', min: 15, parts: [[71, 75, 'text', 'Viết – sắp xếp từ thành câu hoàn chỉnh'], [76, 80, 'text', 'Viết – nhìn pinyin viết chữ Hán']] },
   ] },
 };
-const OPTS = { tf: ['✓', '✗'], abc: ['A', 'B', 'C'], af: ['A', 'B', 'C', 'D', 'E', 'F'], ae: ['A', 'B', 'C', 'D', 'E'] };
-const TYPE_VI = { tf: 'Đúng ✓ / Sai ✗', abc: 'A–C', af: 'A–F', ae: 'A–E', text: 'Viết chữ' };
+const OPTS = { abcd: ['A','B','C','D'], order: ['ABC','ACB','BAC','BCA','CAB','CBA'], tf: ['✓', '✗'], abc: ['A', 'B', 'C'], af: ['A', 'B', 'C', 'D', 'E', 'F'], ae: ['A', 'B', 'C', 'D', 'E'] };
+const TYPE_VI = { abcd: 'A–D', order: 'Thứ tự ba vế', tf: 'Đúng ✓ / Sai ✗', abc: 'A–C', af: 'A–F', ae: 'A–E', text: 'Viết chữ' };
 export const qList = lv => HSK[lv].secs.flatMap(s => s.parts.flatMap(([a, b, t, d]) => Array.from({ length: b - a + 1 }, (_, i) => ({ n: a + i, t, sec: s.k, desc: d }))));
 const maxScore = lv => HSK[lv].secs.length * 100;
 const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
@@ -55,13 +60,13 @@ export function parseQuick(text, qs) {
   if (qs.every(q => q.t === 'text')) {
     let k = 0;
     for (const ln of text.split('\n').map(l => l.trim()).filter(Boolean)) {
-      const m = ln.match(/^(\d{1,2})\s*[.):\-–．、]?\s*(.+)$/);
+      const m = ln.match(/^(\d{1,3})\s*[.):\-–．、]?\s*(.+)$/);
       if (m && qs.some(q => q.n === +m[1])) { out[+m[1]] = m[2].trim(); k = qs.findIndex(q => q.n === +m[1]) + 1; }
       else if (qs[k]) out[qs[k++].n] = ln;
     }
     return { out, bad };
   }
-  const numbered = [...text.matchAll(/(\d{1,2})\s*[.):\-–．、]?\s*([^\s\d,;、，.:)．][^\s,;、，]*)/g)];
+  const numbered = [...text.matchAll(/(\d{1,3})\s*[.):\-–．、]?\s*([^\s\d,;、，.:)．][^\s,;、，]*)/g)];
   if (numbered.length) {
     for (const [, n, v] of numbered) { const q = qs.find(z => z.n === +n); if (!q) continue; const r = normTok(v, q.t); if (r == null || r === '') bad.push(n); else out[q.n] = r; }
     return { out, bad };
@@ -75,18 +80,18 @@ export function parseQuick(text, qs) {
 export function parseKeyText(text, lv) {
   const qs = qList(lv), key = {};
   const flat = text.replace(/[ \t　]+/g, ' ');
-  for (const m of flat.matchAll(/(\d{1,2})\s*[．.、:：]\s*([×√✓✗✕✔xXA-Fa-f对错])(?![A-Za-z])/g)) {
+  for (const m of flat.matchAll(/(\d{1,3})\s*[．.、:：]\s*([ABCabc]{3}|[×√✓✗✕✔xXA-Fa-f对错])(?![A-Za-z])/g)) {
     const q = qs.find(z => z.n === +m[1]); if (!q || q.t === 'text' || key[q.n]) continue;
     const r = normTok(m[2], q.t); if (r) key[q.n] = r;
   }
   // dạng gộp “1-5 √×√××”, “6～10 ACBDA”
-  for (const m of flat.matchAll(/(\d{1,2})\s*[-–—~～]\s*(\d{1,2})\s*[.．:：、]?\s*((?:[A-Fa-f√×✓✗✔✕xX对错]\s*){2,10})(?![A-Za-z])/g)) {
+  for (const m of flat.matchAll(/(\d{1,3})\s*[-–—~～]\s*(\d{1,3})\s*[.．:：、]?\s*((?:[A-Fa-f√×✓✗✔✕xX对错]\s*){2,10})(?![A-Za-z])/g)) {
     const a = +m[1], b = +m[2], toks = m[3].replace(/\s+/g, '').split('');
     if (b - a + 1 !== toks.length) continue;
     toks.forEach((v, j) => { const q = qs.find(z => z.n === a + j); if (!q || q.t === 'text' || key[q.n]) return; const r = normTok(v, q.t); if (r) key[q.n] = r; });
   }
   const tq = qs.filter(q => q.t === 'text');
-  if (tq.length) for (const m of flat.matchAll(/(\d{2})\s*[．.、:：]\s*([^]*?)(?=\s\d{1,2}\s*[．.、:：]|\n|$)/g)) {
+  if (tq.length) for (const m of flat.matchAll(/(\d{2,3})\s*[．.、:：]\s*([^]*?)(?=\s\d{1,3}\s*[．.、:：]|\n|$)/g)) {
     const n = +m[1]; if (!tq.some(q => q.n === n) || key[n]) continue;
     const v = m[2].replace(/\s+/g, '').trim(); if (/\p{Script=Han}/u.test(v)) key[n] = v.slice(0, 80);
   }
@@ -231,20 +236,22 @@ export async function examHome(root) {
   const hash = location.hash;
   root.innerHTML = `<div class="page-head"><h1>Thi thử HSK</h1></div>
     <p class="muted">Làm đề HSK 1, 2, 3 đúng cấu trúc đề thi thật (Nghe – Đọc – Viết), có tính giờ và chấm điểm theo thang HSK. Để web tự soạn đề mới, hoặc tải bộ đề của bạn lên (PDF đề, đáp án, lời thoại, file nghe mp3, link YouTube).</p>
+    <section class="card"><h2>Đề mẫu HSK 4</h2><p>100 câu gồm 45 câu nghe, 40 câu đọc và 15 câu viết. Mở đề để làm bài có tính giờ. Đáp án và lời thoại ở cuối PDF để tự đối chiếu.</p>
+      <div class="row gap wrap">${HSK4_SAMPLES.map(code => `<a class="btn" href="#/exam/do/${code}">${code}</a>`).join('')}</div></section>
     <section class="card ex-gen"><h2>🎲 Đề tự sinh</h2><p class="muted small">Mỗi lần bấm là một đề mới: có tranh, phần nghe đọc 2 lần như đề thật, bật/tắt pinyin, giải thích tiếng Việt khi xem lại.</p>
       <div class="exam-grid">${[1, 2, 3].map(l => `<div class="exam-card"><span class="lv-badge lv${l}">HSK ${l}</span><h3>${qList(l).length} câu · ${HSK[l].min} phút</h3><p class="muted small">${HSK[l].secs.map(s => `${s.name.split(' ')[0]} ${qList(l).filter(q => q.sec === s.k).length} câu`).join(' · ')}<br>Đạt từ ${HSK[l].pass}/${maxScore(l)} điểm</p><button class="btn" data-gen="${l}">Tạo đề mới & thi</button></div>`).join('')}</div></section>
     <div class="ex-two">
       <section class="card"><h2>▶ Dán link YouTube để thi</h2><p class="muted small">Dán link video đề thi HSK (video có câu hỏi + phần nghe). Web tạo phiếu trả lời đúng cấu trúc cấp đã chọn và đồng hồ.</p>
-        <div class="ex-ytrow"><input class="inp" id="ytNew" placeholder="https://www.youtube.com/watch?v=…"><select class="inp" id="ytLv">${[1, 2, 3].map(l => `<option value="${l}">HSK ${l}</option>`).join('')}</select></div>
+        <div class="ex-ytrow"><input class="inp" id="ytNew" placeholder="https://www.youtube.com/watch?v=…"><select class="inp" id="ytLv">${[1, 2, 3, 4].map(l => `<option value="${l}">HSK ${l}</option>`).join('')}</select></div>
         <input class="inp" id="ytName" placeholder="Tên bộ đề (không bắt buộc)" style="width:100%;margin:8px 0"><div class="row gap wrap"><button class="btn" id="ytGo">Tạo bài thi</button><span class="small bad-t" id="ytMsg"></span></div></section>
       <section class="card"><h2>📤 Tải bộ đề lên</h2>
         <div class="drop" id="drop"><b>Kéo thả file hoặc cả thư mục vào đây</b><div class="muted small">Đề .pdf · Đáp án (tên có “答案” / “đáp án”) · Lời thoại (“听力材料” / “lời thoại”) · File nghe .mp3 · hoặc cả cuốn sách nhiều đề (.pdf)</div>
           <div class="row gap wrap" style="justify-content:center;margin-top:10px"><label class="btn sm">Chọn file<input type="file" id="fFiles" multiple accept=".pdf,.mp3,.m4a,.wav,.ogg,audio/*,application/pdf" hidden></label><label class="btn sm ghost">Chọn cả thư mục<input type="file" id="fDir" webkitdirectory multiple hidden></label></div></div>
-        <label class="sel" style="margin-top:8px">Cấp độ <select id="upLv"><option value="auto">Tự nhận theo mã đề (H1…, H2…, H3…)</option>${[1, 2, 3].map(l => `<option value="${l}">HSK ${l}</option>`).join('')}</select></label>
+        <label class="sel" style="margin-top:8px">Cấp độ <select id="upLv"><option value="auto">Tự nhận theo mã đề (H1… đến H4…)</option>${[1, 2, 3, 4].map(l => `<option value="${l}">HSK ${l}</option>`).join('')}</select></label>
         <p class="muted small">Tải được nhiều bộ cùng lúc – web tự nhóm theo mã đề (ví dụ H11003, H21005, H31001). Không có mp3? Tải đề lên rồi gắn link YouTube. Hoặc <a href="#/exam/new">tạo đề bằng link và nhập đáp án thủ công</a>.</p></section>
     </div>
     <div id="sets"><p class="muted">Đang tải bộ đề…</p></div>
-    <p class="muted small">Điểm: mỗi phần 100 điểm. HSK 1 và HSK 2: Nghe + Đọc = 200, đạt từ 120. HSK 3: Nghe + Đọc + Viết = 300, đạt từ 180. Đề tải lên chỉ lưu trên trình duyệt này, không gửi đi đâu. · <a href="#/placement">Kiểm tra trình độ đầu vào</a></p>`;
+    <p class="muted small">Điểm: mỗi phần 100 điểm. HSK 1 và HSK 2: Nghe + Đọc = 200, đạt từ 120. HSK 3 và 4: Nghe + Đọc + Viết = 300, đạt từ 180. Đề tải lên chỉ lưu trên trình duyệt này, không gửi đi đâu. · <a href="#/placement">Kiểm tra trình độ đầu vào</a></p>`;
   $$('[data-gen]', root).forEach(b => b.onclick = () => examGenLevel(root, b.dataset.gen));
   $('#ytGo', root).onclick = async () => {
     const v = parseYT($('#ytNew', root).value); if (!v) { $('#ytMsg', root).textContent = 'Link chưa đúng – hãy dán link video YouTube.'; return; }
@@ -264,7 +271,9 @@ export async function examHome(root) {
   try { await migrateOld(); sets = (await DB.all()).sort((a, b) => b.created - a.created); await fillBookLinks(sets); } catch (e) { console.error(e); }
   if (!alive(root, hash)) return;
   const mine = sets.filter(s => !s.generated), gens = sets.filter(s => s.generated);
-  const badge = s => { const b = bestOf(s); return b >= 0 ? `<span class="badge ${b >= HSK[s.level].pass ? 'ok' : 'bad'}">Cao nhất ${b}/${maxScore(s.level)}</span> <span class="muted small">${s.tries.length} lần thi</span>` : ''; };
+  const badge = s => { const b = bestOf(s);
+    if (b >= 0 && HSK4_SAMPLES.includes(s.id) && !s.key?.[86]) return `<span class="badge">Nghe và đọc: cao nhất ${b}/200</span>`;
+    return b >= 0 ? `<span class="badge ${b >= HSK[s.level].pass ? 'ok' : 'bad'}">Cao nhất ${b}/${maxScore(s.level)}</span> <span class="muted small">${s.tries.length} lần thi</span>` : ''; };
   $('#sets', root).innerHTML = `<h2 class="sub">Bộ đề của bạn</h2>
     ${mine.length ? `<div class="set-grid">${mine.map(s => { const nk = Object.keys(s.key || {}).length;
       return `<div class="card set" data-id="${s.id}"><div class="row gap"><span class="lv-badge lv${s.level}">HSK ${s.level}</span><h3>${esc(s.name)}</h3></div>
@@ -319,7 +328,7 @@ function askSplit(pdf, file, lv0) {
   return new Promise(res => {
     const n = pdf.numPages;
     const m = modal(`<h2>Chia sách thành các đề</h2><p class="muted small">File “${esc(file.name)}” có ${n} trang. Nhập vị trí các đề (xem số trang trong trình đọc PDF). Đáp án nhập sau ở nút “Đáp án & link” của mỗi đề.</p>
-      <div class="me-grid"><label>Tên sách <input class="inp" id="spName" value="${esc(file.name.replace(/\.pdf$/i, ''))}"></label><label>Cấp độ <select class="inp" id="spLv">${[1, 2, 3].map(l => `<option value="${l}" ${lv0 === l ? 'selected' : ''}>HSK ${l}</option>`).join('')}</select></label>
+      <div class="me-grid"><label>Tên sách <input class="inp" id="spName" value="${esc(file.name.replace(/\.pdf$/i, ''))}"></label><label>Cấp độ <select class="inp" id="spLv">${[1, 2, 3, 4].map(l => `<option value="${l}" ${lv0 === l ? 'selected' : ''}>HSK ${l}</option>`).join('')}</select></label>
       <label>Số đề <input class="inp" id="spN" type="number" min="1" value="10"></label><label>Đề 1 bắt đầu ở trang <input class="inp" id="spFirst" type="number" min="1" max="${n}" value="1"></label>
       <label>Mỗi đề dài (trang) <input class="inp" id="spLen" type="number" min="1" value="10"></label><label class="chk"><input id="spCover" type="checkbox" checked> Bỏ trang bìa đầu mỗi đề</label></div>
       <p class="small bad-t" id="spMsg"></p><div class="row gap" style="justify-content:flex-end"><button class="btn ghost" id="spCancel">Hủy</button><button class="btn" id="spGo">Tách đề</button></div>`);
@@ -367,7 +376,7 @@ export async function importFiles(files, lvSel, done) {
       P = progress('Đang đọc bộ đề…'); let gi = 0;
       for (const g of groups.values()) {
         gi++;
-        const lv = forced || (g.lv >= 1 && g.lv <= 3 ? g.lv : 1);
+        const lv = forced || (g.lv >= 1 && g.lv <= 4 ? g.lv : 1);
         const pdfs = g.files.filter(f => /\.pdf$/i.test(f.name)), audio = g.files.find(f => !/\.pdf$/i.test(f.name));
         const keyF = pdfs.find(f => /答案|dap ?an|đáp án|answer|key/i.test(f.name));
         const trF = pdfs.find(f => /听力材料|听力|loi thoai|lời thoại|transcript|script/i.test(f.name) && f !== keyF);
@@ -413,7 +422,7 @@ export async function examEdit(root, id) {
     ${d.lvGuess ? '<p class="note">Bộ đề này không có mã đề nên web chưa biết cấp độ – hãy chọn đúng cấp ở dưới.</p>' : ''}
     <section class="card me-form"><div class="me-grid">
       <label>Tên đề <input class="inp" id="mTitle" maxlength="120" placeholder="Ví dụ: Đề HSK 2 – H21003" value="${esc(d.name)}"></label>
-      <label>Cấp độ <select class="inp" id="mLv">${[1, 2, 3].map(l => `<option value="${l}" ${d.level === l ? 'selected' : ''}>HSK ${l} – ${qList(l).length} câu · ${HSK[l].min} phút</option>`).join('')}</select></label>
+      <label>Cấp độ <select class="inp" id="mLv">${[1, 2, 3, 4].map(l => `<option value="${l}" ${d.level === l ? 'selected' : ''}>HSK ${l} – ${qList(l).length} câu · ${HSK[l].min} phút</option>`).join('')}</select></label>
       <label class="wide">🎧 Link file nghe <input class="inp" id="mAudio" placeholder="YouTube (youtu.be/…), file .mp3, hoặc Google Drive" value="${esc(audioLink)}"><span class="muted small">${d.audio ? `Đang có file nghe trên máy: ${esc(d.audioName || 'mp3')}. Nếu điền link, link sẽ được dùng thay. ` : ''}YouTube có thể thêm thời điểm bắt đầu, ví dụ ?t=30. Link Google Drive cần để chế độ “Bất kỳ ai có đường liên kết”.</span></label>
       <label class="wide">📄 Link tờ đề (không bắt buộc) <input class="inp" id="mPaper" placeholder="Link PDF, ảnh hoặc Google Drive" value="${esc(d.paperUrl || '')}">${d.pages && d.pages.length ? `<span class="muted small">Đã có ${d.pages.length} trang đề tải từ PDF.</span>` : ''}</label>
       <label class="wide">Ghi chú <textarea class="inp" id="mNote" rows="2" maxlength="1000" placeholder="Nguồn đề, năm thi…">${esc(d.note || '')}</textarea></label>
@@ -434,7 +443,7 @@ export async function examEdit(root, id) {
           <textarea class="inp me-qtxt" rows="3" lang="zh-CN"></textarea><button class="mini me-qbtn" data-sec="${s.k}">Điền vào phiếu</button><span class="small me-qmsg"></span></details>
         ${s.parts.map(([a, b, t, desc]) => `<div class="me-part"><div class="me-ph"><b>Câu ${a}–${b}</b> · ${esc(desc)} <span class="muted small">(${TYPE_VI[t]})</span></div>
           <div class="me-qs ${t === 'text' ? 'txt' : ''}">${range(a, b).map(n => t === 'text'
-            ? `<label class="me-q"><span>${n}</span><input class="inp" lang="zh-CN" data-n="${n}" maxlength="120" value="${esc(key[n] || '')}" placeholder="${n <= 75 ? 'Câu hoàn chỉnh' : 'Chữ Hán'}"></label>`
+            ? `<label class="me-q"><span>${n}</span><input class="inp" lang="zh-CN" data-n="${n}" maxlength="120" value="${esc(key[n] || '')}" placeholder="${lv === 4 || n <= 75 ? 'Câu hoàn chỉnh' : 'Chữ Hán'}"></label>`
             : `<label class="me-q"><span>${n}</span><select class="inp" data-n="${n}"><option value=""></option>${OPTS[t].map(o => `<option ${key[n] === o ? 'selected' : ''}>${o}</option>`).join('')}</select></label>`).join('')}</div></div>`).join('')}</section>`; }).join('');
     stat();
   };
@@ -478,26 +487,50 @@ export async function examEdit(root, id) {
 }
 
 // ══════════ Làm bài ══════════
+const HSK4_SAMPLES = ['H41001', 'H41002', 'H41003'];
+const sampleKeys = {
+  H41001: ['✓✗✓✓✓✗✗✓✗✗ ADCBB ABDBD ACBBA CBBAB DBDDA DCBDD BAACD ECAFB DEBAF', 'BCA ACB CBA CAB CBA CAB ACB BAC BCA ACB', 'ACADC BCADC CDCDC ACCCA'],
+  H41002: ['✗✓✓✓✗✗✗✗✓✓ AADCA DDBCB BAADB CADCD DCBCA BABCC DBABB FEBCA FDEBA', 'ACB BAC ABC ACB ACB CAB BCA ABC BAC CBA', 'DADCD BDDCB ACBCA ACDAC'],
+  H41003: ['✓✓✗✗✓✗✗✗✓✓ CCBAC BDACD ACACD ADAAD ABDBA BDDCD DBDAB ECBAF EDABF', 'BCA CBA ACB CBA BAC BCA ABC CAB ACB ACB', 'CBCCA CCBBA DDBCC BACBD'],
+};
+function sampleKey(id) {
+  const [first, order, last] = sampleKeys[id];
+  const answers = [...first.replaceAll(' ', ''), ...order.split(' '), ...last.replaceAll(' ', '')];
+  return Object.fromEntries(answers.map((value, index) => [index + 1, value]));
+}
+const sampleBase = 'https://tlingoacademy.com/wp-content/uploads/2022/10/';
+
 export async function examDo(root, id) {
   const hash = location.hash, review = /\?review/.test(hash);
   root.innerHTML = '<p class="muted">Đang tải đề…</p>';
   freeURLs();
-  const s = await DB.get(id).catch(() => null);
+  let s = await DB.get(id).catch(() => null);
   if (!alive(root, hash)) return;
+  if (!s && HSK4_SAMPLES.includes(id)) {
+    const code = id.toLowerCase();
+    s = { id, level: 4, name: 'Đề mẫu HSK 4 · ' + id, created: Date.now(),
+      paperUrl: sampleBase + code + '.pdf', audioUrl: sampleBase + 'hsk4-' + code + '.mp3',
+      note: 'Máy chấm 85 câu nghe và đọc. Với 15 câu viết, đối chiếu bài làm với đáp án tham khảo ở cuối PDF.', key: sampleKey(id), pages: [], transcript: [], tries: [] };
+  }
   if (!s) { root.innerHTML = '<div class="empty"><h2>Không tìm thấy đề</h2><a class="btn" href="#/exam">Về Thi thử</a></div>'; return; }
   document.title = s.name + ' · HànNgữ Việt';
   if (s.generated) return genExam(root, s, review && s.tries.length ? s.tries.at(-1) : null);
   return sheetExam(root, s);
 }
-export async function examGenLevel(root, lv) { const s = generate(lv); await DB.put(s); location.hash = '#/exam/do/' + s.id; }
+export async function examGenLevel(root, lv) { if (+lv === 4) { location.hash = '#/exam/do/H41001'; return; } const s = generate(lv); await DB.put(s); location.hash = '#/exam/do/' + s.id; }
 
 async function saveTry(s, ans, g, spent) {
   s.tries = s.tries || []; s.tries.push({ at: Date.now(), total: g.total, secs: g.secs.map(x => x.score), spent, ans }); s.tries = s.tries.slice(-20);
   try { await DB.put(s); } catch (e) { console.error(e); }
-  store.update(st => st.tests.push({ kind: 'exam', level: s.level, score: g.total, total: g.max, at: Date.now(), custom: s.generated ? undefined : s.id }));
+  const gradedMax = HSK4_SAMPLES.includes(s.id) && !g.secs.find(x => x.s.k === 'W')?.n ? 200 : g.max;
+  store.update(st => st.tests.push({ kind: 'exam', level: s.level, score: g.total, total: gradedMax, at: Date.now(), custom: s.generated ? undefined : s.id }));
   logActivity(10);
 }
 function scoreHead(s, g, spent, prevBest) {
+  if (HSK4_SAMPLES.includes(s.id) && !g.secs.find(x => x.s.k === 'W')?.n) {
+    return `<h2>Kết quả nghe và đọc</h2><p>${g.secs.slice(0, 2).map(x => `${esc(x.s.name)}: ${x.ok}/${x.n} câu đúng`).join(' · ')}</p>
+      <p>Phần viết tự đối chiếu với đáp án mẫu. <a href="${esc(s.paperUrl)}#page=24" target="_blank" rel="noopener">Mở đáp án viết</a></p>`;
+  }
   return `<div class="ex-score">
     <div><span class="muted small">Tổng điểm</span><b class="${g.pass ? 'ok-t' : 'bad-t'}">${g.total}/${g.max}</b><span class="badge ${g.pass ? 'ok' : 'bad'}">${g.pass ? 'ĐẠT' : 'CHƯA ĐẠT'} (≥ ${HSK[s.level].pass})</span></div>
     ${g.secs.map(x => `<div><span class="muted small">${esc(x.s.name)}</span><b>${x.score == null ? '–' : x.score + '/100'}</b><span class="muted small">${x.n ? `${x.ok}/${x.n} câu đúng` : 'chưa có đáp án'}</span></div>`).join('')}
@@ -532,7 +565,7 @@ function sheetExam(root, s) {
   const hasKey = Object.keys(s.key || {}).length;
   root.innerHTML = `<nav class="crumb"><a href="#/exam">Thi thử</a> › ${esc(s.name)}</nav>
     <h1>${esc(s.name)} <span class="lv-badge lv${lv}">HSK ${lv}</span></h1>${s.note ? `<p class="muted">${esc(s.note)}</p>` : ''}
-    ${introHtml(s, `<p class="muted small">Bấm “Bắt đầu” để chạy đồng hồ và phát file nghe. Chọn đáp án trên phiếu trả lời${lv === 3 ? ', phần Viết gõ chữ Hán vào ô' : ''}, rồi bấm “Nộp bài”.${hasKey ? '' : ' <b>Đề chưa có đáp án nên sẽ không chấm điểm được</b> – <a href="#/exam/edit/' + s.id + '">nhập đáp án</a>.'}</p>`)}
+    ${introHtml(s, `<p class="muted small">Bấm “Bắt đầu” để chạy đồng hồ và phát file nghe. Chọn đáp án trên phiếu trả lời${lv >= 3 ? ', phần Viết gõ chữ Hán vào ô' : ''}, rồi bấm “Nộp bài”.${hasKey ? '' : ' <b>Đề chưa có đáp án nên sẽ không chấm điểm được</b> – <a href="#/exam/edit/' + s.id + '">nhập đáp án</a>.'}</p>`)}
     <div id="tBody" hidden>
       <div class="me-timer card"><span>⏱ <b id="tT">--:--</b></span><span class="muted small">Đã làm <span class="tCnt">0/${qs.length}</span></span><span class="grow"></span>${s.pages && s.pages.length ? `<label class="sel small">Đề <select id="tView">${[['', 'Gốc'], ['clear', 'Rõ nét'], ['bold', 'Rất rõ (chữ đậm)'], ['warm', 'Nền vàng dịu mắt']].map(([v, n]) => `<option value="${v}" ${((store.s.paperView === 'color' ? '' : store.s.paperView) || 'clear') === v ? 'selected' : ''}>${n}</option>`).join('')}</select></label>` : ''}<button class="btn ghost sm" id="tFull">⤢ Thoát toàn màn hình</button><button class="btn" id="tSubmit">Nộp bài</button></div>
       <div class="ex-layout">

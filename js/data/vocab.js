@@ -4,7 +4,9 @@
 // tr=trợ từ, gi=giới từ, lt=liên từ, n=năng nguyện động từ, c=cụm từ/thán từ
 // Chủ đề: giadinh, truonghoc, congviec, anuong, dulich, thoigian, ngaythang, thoitiet, suckhoe,
 // muasam, giaothong, diadiem, camxuc, sothich, giaotiep, so, mausac, coban
+import { HSK4_RAW } from './vocab4.js';
 const RAW = {
+4: HSK4_RAW,
 1: `
 爱|ài|yêu, thích|đg|camxuc
 八|bā|số tám|s|so
@@ -783,7 +785,7 @@ export const TOPICS = {
 };
 
 export const VOCAB = [];
-for (const lv of [1,2,3]) {
+for (const lv of [1,2,3,4]) {
   RAW[lv].trim().split('\n').forEach((line, i) => {
     const [h, p, vi, pos, topics] = line.split('|');
     VOCAB.push({ id: `${lv}-${i}`, h, p, vi, pos, topics: topics.split(','), level: lv, source: 'hsk' });

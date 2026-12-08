@@ -62,7 +62,7 @@ export function home(root) {
         ['#/course/1', '学', 'Học từ đầu', 'Theo thứ tự bài HSK 1 → 3'],
         ['#/placement', '测', 'Kiểm tra đầu vào', 'Biết mình đang ở đâu, nên học bài nào'],
         ['#/vocab', '词', 'Từ vựng', 'Tra từ, nhóm chủ đề, thứ tự nét viết'],
-        ['#/grammar', '法', 'Ngữ pháp', 'Thư viện cấu trúc HSK 1–3'],
+        ['#/grammar', '法', 'Ngữ pháp', 'Thư viện cấu trúc HSK 1–4'],
         ['#/measure', '量', 'Lượng từ', '70 lượng từ: dùng cho gì, ví dụ, luyện chọn đúng'],
         ['#/speaking', '说', 'Luyện nói theo chủ đề', '32 bài nói mẫu, ghi âm chấm từng chữ'],
         ['#/listen', '听', 'Luyện nghe với file của bạn', 'Tải mp3, xem nội dung nghe, làm câu hỏi'],

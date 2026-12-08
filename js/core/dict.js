@@ -121,6 +121,7 @@ export const LESSON_LIST = (() => {
   for (const v of VOCAB) {
     if (v.source !== 'hsk' || assigned.has(v.h)) continue;
     const same = list.filter(l => l.level === v.level);
+    if (!same.length) continue;
     const cand = same.filter(l => v.topics.includes(l.topic));
     const pick = (cand.length ? cand : same).reduce((a, b) => (a.extra.length <= b.extra.length ? a : b));
     pick.extra.push(v.h); assigned.add(v.h);
@@ -201,11 +202,11 @@ export function confusables(h) {
 }
 function looksAlike(a, b) { const da = CHARS[a]?.[1] || '', db = CHARS[b]?.[1] || ''; return [...da].filter(c => isHan(c) && db.includes(c)).length > 0; }
 
-export function search(q) {
+export function search(q, words = allWords()) {
   q = q.trim().toLowerCase(); if (!q) return [];
   const plain = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/\s/g, '');
   const pq = plain(q);
-  return allWords().map(w => {
+  return words.map(w => {
     let sc = 0;
     if (w.h === q) sc = 100; else if (w.h.includes(q)) sc = 60;
     else if (plain(w.p) === pq) sc = 80; else if (plain(w.p).startsWith(pq)) sc = 50;
